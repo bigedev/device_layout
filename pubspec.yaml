@@ -1,0 +1,27 @@
+name: device_layout
+description: "Window-size-driven layout standards for Flutter across harmony, android and apple: breakpoints, grids, device families, fold posture and pure-Dart geometry."
+version: 0.1.0
+repository: https://github.com/bigedev/device_layout
+issue_tracker: https://github.com/bigedev/device_layout/issues
+# 不写 homepage：pana 从境外抓它，指向 atomgit 会判 unreachable（见 hyperlens 的做法）。
+
+topics:
+  - layout
+  - adaptive
+  - harmony
+  - android
+  - apple
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  test: ^1.25.0

@@ -1,0 +1,31 @@
+.dart_tool/
+pubspec.lock
+build/
+
+# doc/ 是决策文档，不进发布包（由 .pubignore 排除，这里保留在仓库里）
+
+# 本地开发用的依赖覆盖（把已发布版本指回同盘仓库），不入库
+pubspec_overrides.yaml
+
+# 本机杂项（macOS / IDE）
+.DS_Store
+*.iml
+.idea/
+
+# OHOS 示例工程：产物与本机配置不入库（与 device_layout_harmony 同一口径）
+example/ohos/node_modules/
+example/ohos/oh_modules/
+example/ohos/local.properties
+example/ohos/.hvigor/
+example/ohos/.preview/
+example/ohos/.cxx/
+example/ohos/**/build/
+example/ohos/**/BuildProfile.ets
+example/ohos/**/oh-package-lock.json5
+example/ohos/**/src/main/resources/rawfile/flutter_assets/
+example/ohos/**/libs/**/*.so
+
+# DevEco 会把本机签名材料（证书路径 + 加密口令）写进 build-profile.json5 与 .sign/：
+# 这两个都不入库，仓库里保留模板 build-profile.example.json5。
+example/ohos/build-profile.json5
+example/ohos/.sign/

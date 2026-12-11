@@ -1,0 +1,45 @@
+# 注意：仓库里一旦有 .pubignore，pub 就不再读 .gitignore，
+# 所以下面第一段要和 .gitignore 保持一致。
+
+.dart_tool/
+pubspec.lock
+build/
+
+# 决策文档、生成脚本、发布脚本都不进包：包只该有 lib / example / test 和两份根文档。
+doc/
+tool/
+
+# 中文文档不进包：pub 只认根目录的 README.md / CHANGELOG.md，
+# 多出一个 CHANGELOG.cn.md 会触发「请把它重命名为 CHANGELOG.md」的 warning，
+# 而我们必须把 warning 当失败。中文版留在仓库里，链接用绝对地址。
+README.cn.md
+CHANGELOG.cn.md
+
+# 本地依赖覆盖：pub 自己会跳过这个文件，这里再列一遍，避免哪版改了行为。
+pubspec_overrides.yaml
+
+# 本机配置与杂项兜底（pub 打包的是 git 跟踪的文件）。
+local.properties
+*.log
+*.iml
+.DS_Store
+
+# OHOS 示例工程的本机配置与产物。上面那句「.pubignore 存在时 pub 不再读 .gitignore」
+# 在这里同样成立：这些路径在 .gitignore 里排过一遍，不在下面重列就会被算进发布包——
+# example/ohos/build-profile.json5 就曾经出现在归档清单里，而 DevEco 会把签名证书路径
+# 与加密口令写进这个文件。
+#
+# 写法只能按文件名（basename），不要写成 example/ohos/xxx 这类路径：实测
+# `example/ohos/x`、`/example/ohos/x`、`ohos/x` 三种路径写法都不生效（pub 3.44.9，
+# 2026-12-11 逐个试过），只有 basename 与 `dir/` 能在任意层级命中。
+build-profile.json5
+local.properties
+oh_modules/
+node_modules/
+.hvigor/
+.sign/
+.preview/
+.cxx/
+BuildProfile.ets
+oh-package-lock.json5
+flutter_assets/

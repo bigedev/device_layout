@@ -1,0 +1,53 @@
+// 构建配置**模板**。真正的 `example/ohos/build-profile.json5` 不入库 —— DevEco 会把
+// 本机签名材料写进去（证书绝对路径、加密后的口令），属于机器相关文件。
+//
+// 克隆后：
+//   cd example
+//   cp ohos/build-profile.example.json5 ohos/build-profile.json5
+// 然后用 DevEco Studio 打开 `example/ohos` → File → Project Structure →
+// Signing Configs → 勾「Automatically generate signature」（调试用，本机自动生成）。
+// 生成结果落在两个位置之一：旧版 DevEco 填进本文件对应的 build-profile.json5，
+// 新版写进 .sign/sign-config.json5；两者都被 .gitignore 挡在仓库外。
+//
+// bundleName 为 `cn.eltoro.device_layout_example`：换包名要重新做一次自动签名
+// （Profile 按 bundleName + 设备 UDID 签发）。
+{
+  "app": {
+    // 留空时构建会提示缺少签名配置 —— 这是预期行为：签名材料一律不进仓库。
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.5(17)",
+        "targetSdkVersion": "26.0.0",
+        "runtimeOS": "HarmonyOS",
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "profile"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

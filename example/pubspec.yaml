@@ -1,0 +1,32 @@
+name: device_layout_example
+description: "Runnable demo for device_layout and device_layout_harmony."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  device_layout:
+    path: ../
+  # 鸿蒙伴生包：非鸿蒙平台上通道不可用，姿态与保留区自动降级为空。
+  # 发布口径写版本；本地开发靠 example/pubspec_overrides.yaml 指回同盘仓库
+  # （伴生包上架前不覆盖就解析不到 0.1.0）。
+  device_layout_harmony: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
